@@ -1,0 +1,663 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Rock and Reroll for Katamari Damacy</title>
+<meta name="description" content="A fan-made port of Katamari Damacy REROLL for Apple silicon Macs, with an early Windows version. Bring your own copy from Steam.">
+<link rel="canonical" href="https://rocknreroll.mindflakes.com/">
+<link rel="icon" type="image/png" href="icon-320.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#ff5e9e">
+<meta property="og:type" content="website"><meta property="og:url" content="https://rocknreroll.mindflakes.com/"><meta property="og:title" content="Rock and Reroll for Katamari Damacy">
+<meta property="og:description" content="A fan-made port of Katamari Damacy REROLL for Apple silicon Macs, with an early Windows version. Bring your own copy from Steam.">
+<meta property="og:image" content="https://rocknreroll.mindflakes.com/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rock and Reroll running in a wide macOS window: the katamari rolls across a flower lawn among cows">
+<meta name="twitter:card" content="summary_large_image">
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}  .shapes.shots { display: flex; gap: 16px; align-items: flex-start; }
+  .shapes figure { flex: 1333 1 0; min-width: 0; margin: 0; }
+  .shapes figure + figure { flex-grow: 2333; }
+  @media (max-width: 560px) { .shapes.shots { flex-direction: column; } .shapes figure, .shapes figure + figure { flex: none; width: 100%; } }
+  @media (min-width: 640px) { .shots.trio { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .macyes img { display: block; width: 100%; max-width: 560px; height: auto; margin: .8rem auto .2rem; }
+</style></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Nunito:wght@400;700;800;900&family=DotGothic16&display=swap">
+<style>
+/* Layout: a homemade fan homepage. Pink ball-pattern wallpaper (from the DMG), a centerd column of
+   "paper" boxes with dashed borders and tab-style headings, a scrolling ticker, 88x31-style badges. */
+:root {
+  --wall: #ff5e9e;
+  --wall-ball-a: #f05296;
+  --wall-ball-b: #ff74b2;
+  --paper: #fff8fc;
+  --paper-2: #ffe9f3;
+  --ink: #1d1838;
+  --navy: #1b1a3a;
+  --muted: #6a5c80;
+  --pink: #e43a83;
+  --lilac: #8f8fe0;
+  --lilac-soft: #e7e6ff;
+  --yellow: #ffd400;
+  --green: #1fae5b;
+  --font-display: "Mochiy Pop One", "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-body: "Nunito", ui-rounded, system-ui, -apple-system, sans-serif;
+  --font-pixel: "DotGothic16", "Osaka", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --wall: #3a1531; --wall-ball-a: #4a1a3e; --wall-ball-b: #52204a;
+    --paper: #1f1b33; --paper-2: #2a2342; --ink: #f4eefa; --muted: #b8acd0;
+    --pink: #ff7ab2; --lilac: #a9a9ff; --lilac-soft: #2f2c55; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --wall: #3a1531; --wall-ball-a: #4a1a3e; --wall-ball-b: #52204a;
+  --paper: #1f1b33; --paper-2: #2a2342; --ink: #f4eefa; --muted: #b8acd0;
+  --pink: #ff7ab2; --lilac: #a9a9ff; --lilac-soft: #2f2c55; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background-color: var(--wall);
+  background-image:
+    radial-gradient(circle at 30% 30%, var(--wall-ball-b) 0 9px, transparent 10px),
+    radial-gradient(circle at 75% 80%, var(--wall-ball-a) 0 11px, transparent 12px);
+  background-size: 92px 92px, 92px 92px;
+  background-position: 0 0, 46px 46px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+}
+a { color: var(--pink); font-weight: 800; text-underline-offset: 3px; }
+a:hover { background: var(--yellow); color: var(--navy); }
+a:focus-visible { outline: 3px dashed var(--navy); outline-offset: 2px; }
+
+.page { max-width: 780px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 1.5rem 3rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+
+/* header */
+.top { text-align: center; display: grid; justify-items: center; gap: .6rem; padding-top: .5rem; }
+.top img { width: 132px; height: 132px; margin-bottom: .6rem; border-radius: 30px; box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--navy), 0 6px 0 7px var(--navy); transform: rotate(-4deg); }
+.top h1 {
+  font-family: var(--font-display); font-weight: 400; margin: 0; line-height: 1.15;
+  font-size: clamp(1.75rem, 6vw, 3rem); color: #fff; text-wrap: balance;
+  -webkit-text-stroke: 7px var(--navy); paint-order: stroke fill;
+  text-shadow: 0 4px 0 var(--navy);
+}
+.top h1 .for { display: block; font-size: .55em; margin-top: .2rem; }
+.top .sub { font-family: var(--font-pixel); color: #fff; background: var(--navy); padding: .1rem .7rem; border-radius: 4px; font-size: .95rem; }
+
+/* ticker */
+.ticker { background: var(--yellow); color: var(--navy); border: 3px solid var(--navy); border-radius: 22px; font-weight: 900; text-align: center; padding: .45rem 1rem; text-wrap: balance; }
+.ticker a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+.shot { margin: 0; display: grid; gap: .5rem; }
+.shot img { width: 100%; height: auto; display: block; border: 3px solid var(--navy); border-radius: 18px; box-shadow: 6px 6px 0 var(--navy); background: var(--navy); }
+.shot img.win { border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+.shot figcaption { text-align: center; color: #fff; font-weight: 800; font-size: .9rem; text-shadow: 0 1px 0 var(--navy); }
+/* boxes */
+.box { background: var(--paper); border: 3px solid var(--navy); border-radius: 22px; box-shadow: 6px 6px 0 var(--navy); padding: 1.3rem 1.3rem 1.1rem; position: relative; }
+.box h2 {
+  font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; margin: -2.25rem 0 .8rem -.2rem;
+  display: inline-block; background: var(--lilac); color: #fff; border: 3px solid var(--navy);
+  padding: .2rem .9rem; border-radius: 14px; -webkit-text-stroke: 3px var(--navy); paint-order: stroke fill;
+  transform: rotate(-1.5deg);
+}
+.box p { margin: 0 0 .8rem; }
+.box p:last-child { margin-bottom: 0; }
+.box ul { margin: 0 0 .8rem; padding: 0; list-style: none; display: grid; gap: .45rem; }
+.box ul li { padding-left: 1.6rem; position: relative; }
+.box ul li::before { content: "●"; position: absolute; left: .15rem; top: -.05rem; color: var(--pink); font-size: 1.05rem; }
+.box ul.stars li::before { content: "☆"; color: var(--lilac); }
+
+/* the steam warning, repeated on purpose */
+.need {
+  display: flex; gap: .8rem; align-items: center; background: var(--paper-2); border: 3px dashed var(--pink);
+  border-radius: 16px; padding: .75rem .9rem; font-weight: 800; margin: .3rem 0 .9rem;
+}
+.need .sign { flex: none; width: 2.2rem; height: 2rem; background: var(--yellow); clip-path: polygon(50% 0, 100% 100%, 0 100%); display: grid; place-items: end center; font-weight: 900; color: var(--navy); padding-bottom: .1rem; }
+.need small { display: block; font-weight: 600; color: var(--muted); }
+
+/* download */
+.dl { display: grid; gap: .7rem; justify-items: center; text-align: center; }
+.dl h2 { justify-self: start; margin-top: -.75rem; margin-bottom: .1rem; }
+.btn {
+  display: inline-flex; align-items: center; gap: .6rem; font-family: var(--font-display); font-weight: 400; font-size: 1.2rem;
+  color: #fff; background: var(--pink); border: 3px solid var(--navy); border-radius: 999px; padding: .65rem 1.4rem .7rem;
+  text-decoration: none; box-shadow: 0 5px 0 var(--navy); -webkit-text-stroke: 3px var(--navy); paint-order: stroke fill;
+}
+.btn:hover { background: #ff4f97; color: #fff; transform: translateY(2px); box-shadow: 0 3px 0 var(--navy); }
+.btn.pc { background: #fff; color: var(--navy); font-size: 1.05rem; margin-top: 1rem; -webkit-text-stroke: 0; }
+.btn.pc:hover { background: var(--yellow); color: var(--navy); }
+.btn.soon { filter: saturate(.55); cursor: not-allowed; }
+.fine { font-size: .88rem; color: var(--muted); }
+.new { font-family: var(--font-pixel); font-size: .78rem; color: #fff; background: #ff2d55; padding: 0 .35rem; border-radius: 3px; margin-left: .25rem; vertical-align: 2px; }
+
+.shots { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 1rem; margin: 0 0 1rem; }
+@media (min-width: 640px) { .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } .shots .wide { grid-column: 1 / -1; } }
+.shots figure { margin: 0; min-width: 0; }
+.shots img { width: 100%; height: auto; display: block; border: 2px solid var(--navy); border-radius: 12px; }
+.shots figcaption { font-size: .92rem; margin-top: .4rem; }
+
+.macyes { background: var(--yellow); color: #1b1a3a; border: 3px solid var(--navy); border-radius: 18px; padding: 1.1rem 1.2rem; margin: 0 0 1.1rem; text-align: center; }
+.macyes strong { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.6rem, 6vw, 2.5rem); line-height: 1.15; margin-bottom: .5rem; text-wrap: balance; }
+.macyes span { font-weight: 700; }
+
+/* click a picture to see it big */
+.zoomable { cursor: zoom-in; }
+.zoomable:focus-visible { outline: 3px dashed var(--pink); outline-offset: 3px; }
+dialog.big { border: 0; padding: 0; margin: 0; width: 100%; height: 100%; max-width: none; max-height: none; background: rgb(20 16 40 / .92); color: #fff; cursor: zoom-out; }
+dialog.big::backdrop { background: rgb(20 16 40 / .6); }
+dialog.big[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+dialog.big img { width: 100%; height: 100%; min-height: 0; object-fit: contain; padding: 12px 12px 0; }
+dialog.big p { margin: 0 auto; padding: .6rem 1rem 1rem; max-width: 70ch; text-align: center; font-size: .95rem; }
+dialog.big button { position: absolute; border: 3px solid var(--navy); border-radius: 999px; width: 48px; height: 48px; background: var(--yellow); color: #1b1a3a; font: 900 1.3rem/1 var(--font-body); cursor: pointer; }
+dialog.big .x { top: max(12px, env(safe-area-inset-top)); right: 12px; }
+dialog.big .prev, dialog.big .next { top: calc(50% - 24px); }
+dialog.big .prev { left: 12px; } dialog.big .next { right: 12px; }
+
+.box ul ul { margin: .45rem 0 .2rem; }
+
+/* steps */
+.walk { counter-reset: walk; list-style: none; margin: .4rem 0 .4rem; padding: 0; display: grid; gap: .7rem; }
+.walk > li { counter-increment: walk; position: relative; padding: .7rem .9rem .7rem 3.2rem; background: var(--lilac-soft); border: 2px solid var(--navy); border-radius: 16px; }
+.walk > li::before { content: counter(walk); position: absolute; left: .85rem; top: .45rem; font-family: var(--font-display); color: var(--pink); font-size: 1.6rem; line-height: 1.2; }
+#faq .sub { margin: .2rem 0 .8rem 1.2rem; padding: 0; }
+#faq .sub li { margin: .2rem 0; }
+.walk .sub { margin: .4rem 0 .4rem 1.2rem; padding: 0; }
+.walk .sub li { margin: .15rem 0; }
+.walk code, #faq code, #warranty code { font: 600 .85em ui-monospace, "SF Mono", Menlo, monospace; background: var(--paper); border: 1px solid var(--navy); border-radius: 5px; padding: 0 .3em; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.walk .os { display: grid; gap: .6rem; margin: .5rem 0 .2rem; }
+.walk .os > div { background: var(--paper); border: 2px solid var(--navy); border-radius: 12px; padding: .55rem .75rem .6rem; }
+.walk .os p { margin: .3rem 0 0; }
+.walk .on { display: inline-block; font-size: .85em; line-height: 1.3; padding: .1rem .65rem; border-radius: 999px; background: var(--lilac); color: #1b1a3a; }
+.walk .on.win { background: var(--yellow); color: #1b1a3a; }
+.walk .presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .6rem; margin: .5rem 0; }
+.walk .presets > div { background: var(--paper); border: 2px solid var(--navy); border-radius: 12px; padding: .55rem .75rem; }
+.walk .presets small { color: var(--muted, #6b6390); font-weight: 600; }
+.walk .presets ul { margin: .3rem 0 0; gap: .15rem; font-size: .93em; }
+.walk .presets ul li { padding-left: 1rem; }
+.walk .presets ul li::before { content: "•"; font-size: 1em; top: 0; left: .1rem; }
+figure.us { margin: .2rem 0 1rem; min-width: 0; max-width: 100%; }
+.page > * { min-width: 0; }
+figure.us img { width: 100%; max-width: 100%; height: auto; border: 2px solid var(--navy); border-radius: 12px; display: block; }
+figure.us figcaption { font-size: .85rem; color: var(--muted, #6b6390); margin-top: .35rem; }
+figure.us .hear { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .5rem; font-weight: 700; font-size: .9rem; }
+figure.us audio { height: 32px; max-width: 100%; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .8rem; margin: .4rem 0 .8rem; }
+.step { background: var(--lilac-soft); border: 2px solid var(--navy); border-radius: 16px; padding: .8rem .9rem; }
+.step b { font-family: var(--font-display); font-weight: 400; color: var(--pink); font-size: 1.4rem; line-height: 1; display: block; margin-bottom: .25rem; }
+
+/* log */
+.copy { position: relative; display: inline-block; }
+.copy button { font: inherit; font-size: .8em; font-weight: 800; line-height: 1.2; min-block-size: 26px; padding: .1rem .6rem; color: #fff; background: #1b1a3a; border: 2px solid light-dark(#1b1a3a, #a9a9ff); border-radius: 999px; cursor: pointer; }
+.copy button:hover, .copy button[data-copied] { background: var(--yellow); color: #1b1a3a; }
+.copy button:focus-visible { outline: 3px dashed var(--pink); outline-offset: 2px; }
+.copy .tip { position: absolute; inset-block-start: calc(100% + 4px); inset-inline-start: 50%; z-index: 1; translate: -50% 0; white-space: nowrap; padding: .1rem .6rem; border-radius: 8px; background: var(--yellow); color: #1b1a3a; font-size: .8em; font-weight: 800; opacity: 0; transition: opacity .15s; pointer-events: none; }
+.copy :is([data-copied], [data-failed]) + .tip { opacity: 1; }
+.hush { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.log { font-family: var(--font-pixel); font-size: .95rem; display: grid; gap: .3rem; margin: 0; }
+.log div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: .6rem; }
+.log time { color: var(--pink); font-variant-numeric: tabular-nums; }
+
+/* contents */
+.toc { width: 100%; box-sizing: border-box; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc a { display: flex; align-items: baseline; gap: .5rem; color: var(--ink); text-decoration: none; padding: .2rem 0; font-weight: 700; }
+.toc .n { font-family: var(--font-display); color: var(--pink); min-width: 1.4em; text-align: right; }
+.toc .dots { flex: 1; border-bottom: 2px dotted var(--muted, #9a90b8); transform: translateY(-.3em); min-width: 1rem; }
+.toc .p { color: var(--pink); }
+.toc a:hover .t, .toc a:focus-visible .t { color: var(--pink); }
+section[id], nav[id] { scroll-margin-top: 1rem; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* warranty */
+kbd { font: 700 .85em var(--font-body); background: var(--paper-2); border: 2px solid var(--navy); border-bottom-width: 3px; border-radius: 6px; padding: 0 .35em; margin-right: .15em; }
+.stack { display: grid; gap: .45rem; margin: .8rem 0; padding: 0; list-style: none; }
+.box .stack > li { padding: .6rem .85rem; border: 2px solid var(--navy); border-radius: 12px; background: var(--paper-2); }
+.box .stack > li::before { content: none; display: none; }
+.stack b { display: block; }
+.stack small { font-weight: 600; color: var(--muted); }
+.box h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.02rem; color: var(--pink); margin: 1rem 0 .35rem; }
+.sig { text-align: right; font-family: var(--font-display); color: var(--pink); margin-top: .4rem; }
+.shout { font-family: var(--font-pixel); background: var(--navy); color: #fff; padding: .8rem 1rem; border-radius: 10px; letter-spacing: .02em; }
+
+/* badges */
+.badges { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+.badge { width: 88px; height: 31px; border: 2px solid var(--navy); font: 900 9.5px/1.05 var(--font-body); text-transform: uppercase; letter-spacing: .02em; display: grid; place-items: center; text-align: center; padding: 1px 3px; color: var(--navy); }
+.b1 { background: linear-gradient(#fff, #ffd0e4); }
+.b2 { background: linear-gradient(var(--yellow), #ffae00); }
+.b3 { background: linear-gradient(#cfd0ff, #8f8fe0); color: #fff; text-shadow: 0 1px 0 var(--navy); }
+.b4 { background: linear-gradient(#bff3d4, #4fd08a); }
+.b6 { background: linear-gradient(#d8ecff, #478cbf); color: #fff; text-shadow: 0 1px 0 var(--navy); }
+.b5 { background: #111; color: #7cff7c; font-family: var(--font-pixel); text-transform: none; font-size: 11px; }
+
+footer { text-align: center; color: #fff; font-weight: 700; font-size: .88rem; text-shadow: 0 1px 0 var(--navy); display: grid; gap: .5rem; }
+footer a { color: #fff; }
+
+@media (max-width: 480px) {
+  .box { padding: 1.2rem 1rem 1rem; box-shadow: 4px 4px 0 var(--navy); }
+  .log div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+}
+</style>
+
+<div class="page">
+  <header class="top">
+    <img src="icon-320.png" alt="Rock and Reroll's icon: a katamari on a spinning record" width="132" height="132">
+    <h1>Rock and Reroll <small class="for">for Katamari Damacy</small></h1>
+    <span class="sub">a fan-made Mac port, Windows too ☆ built with AI ☆ alpha</span>
+  </header>
+
+  <p class="ticker">★ Requires your own copy of <a href="https://store.steampowered.com/app/848350/" target="_blank" rel="noopener">Katamari Damacy REROLL from Steam</a> ★<br>Native on Apple silicon Macs: no Wine, nearly any window shape, Retina, 60 fps</p>
+
+  <figure class="shot">
+    <img class="win" src="shot-21x9-window-web.png" alt="Rock and Reroll for Katamari Damacy running in a macOS window at 21:9: the katamari rolls across a flower lawn among cows, with the HUD spread to the window's edges" width="1600" height="791">
+  </figure>
+
+
+  <nav class="box toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#what"><span class="n">1</span><span class="t">What is this?</span><span class="dots"></span><span class="p">☆</span></a></li>
+      <li><a href="#new"><span class="n">2</span><span class="t">What's new</span><span class="dots"></span><span class="p">☆</span></a></li>
+      <li><a href="#solved"><span class="n">3</span><span class="t">REROLL problems, solved</span><span class="dots"></span><span class="p">☆</span></a></li>
+      <li><a href="#ai"><span class="n">4</span><span class="t">Built with AI</span><span class="dots"></span><span class="p">☆</span></a></li>
+      <li><a href="#mac"><span class="n">5</span><span class="t">Mac first, on purpose</span><span class="dots"></span><span class="p">☆</span></a></li>
+      <li><a href="#how"><span class="n">6</span><span class="t">How it works</span><span class="dots"></span><span class="p">☆</span></a></li>
+      <li><a href="#download"><span class="n">7</span><span class="t">Download</span><span class="dots"></span><span class="p">☆</span></a></li>
+      <li><a href="#why-kd1"><span class="n">8</span><span class="t">Why the first one?</span><span class="dots"></span><span class="p">☆</span></a></li>
+      <li><a href="#roadmap"><span class="n">9</span><span class="t">Roadmap</span><span class="dots"></span><span class="p">☆</span></a></li>
+      <li><a href="#log"><span class="n">10</span><span class="t">Update log</span><span class="dots"></span><span class="p">☆</span></a></li>
+      <li><a href="#faq"><span class="n">11</span><span class="t">FAQ</span><span class="dots"></span><span class="p">☆</span></a></li>
+      <li><a href="#warranty"><span class="n">12</span><span class="t">No warranty, no promises</span><span class="dots"></span><span class="p">☆</span></a></li>
+      <li><a href="#hood"><span class="n">13</span><span class="t">Under the hood</span><span class="dots"></span><span class="p">☆</span></a></li>
+      <li><a href="#credits"><span class="n">14</span><span class="t">Credits</span><span class="dots"></span><span class="p">☆</span></a></li>
+    </ol>
+  </nav>
+
+  <section class="box" id="what">
+    <h2>What is this?</h2>
+    <p>Rock and Reroll is a <b>Godot port of Katamari Damacy REROLL, produced by AI</b> (<a href="#ai">more on that below</a>). It turns <b>your own <a href="https://store.steampowered.com/app/848350/" target="_blank" rel="noopener">Steam copy of REROLL</a> for Windows</b> into a native Mac app for Apple silicon.</p>
+    <p>I started it so I could share the experience of the first <a href="https://en.wikipedia.org/wiki/Katamari_Damacy" target="_blank" rel="noopener">Katamari Damacy</a> game with my girlfriend, who loves cute things, on her Mac.</p>
+    <p><b>She can play it now, so I've already more or less abandoned this project.</b> It's good enough for her to get into the series, which was the whole point. We'll still fix what I run into while playing, but don't expect more than that. The good news: you never have to worry about the quality of the support. There is none! 😄 (<a href="#warranty">More below</a>.)</p>
+    <p>I don't think Bandai Namco will improve the first game again, or bring it to the Mac with more quality-of-life features. Apart from one tiny security patch in 2025, REROLL hasn't been updated in years. And that patch was only for the Unity engine underneath; it fixed nothing in the game itself, which still runs on Unity 2018.1. Unity can build for the Mac, but REROLL was never released for it, and at this rate it probably won't be.</p>
+    <p>The series is still going, with new games like <i><a href="https://en.wikipedia.org/wiki/Once_Upon_a_Katamari" target="_blank" rel="noopener">Once Upon A KATAMARI</a></i> that run well on modern systems, but to me they don't have the same restrained vibe (<a href="#why-kd1">here's why</a>). <i><a href="https://en.wikipedia.org/wiki/We_Love_Katamari" target="_blank" rel="noopener">We Love Katamari REROLL+ Royal Reverie</a></i> got a lot more care, but REROLL still feels like a rough port. So if I wanted the first game to run beautifully on a Mac today, I'd have to do it myself.</p>
+    <p>So we made Rock and Reroll, me and a lot of AI. It's everything the game needs to run on a Mac, except the game itself. The first time you open it, it finds your copy of REROLL and rebuilds the game's code and data for your Mac. After that, it opens straight into the game. It's the same game: the same levels, music, King and cousins, running natively on your Mac.</p>
+    <p><b>Own the US PlayStation 2 disc too?</b> You can add it during setup, and Rock and Reroll brings back things from the 2004 US release: the US English voice dub in the films, the US pickup voices, and the English size-gate signs ("over 10 cm", "over 20 cm", "over 50 cm" and the rest). Some US changes stay out, like the reshaped little <a href="https://en.wikipedia.org/wiki/Manneken_Pis" target="_blank" rel="noopener">Manneken Pis</a> statues. Rock and Reroll keeps REROLL's originals.</p>
+    <figure class="us">
+      <img src="us-signs.jpg" alt="Two rows of size-gate signs between traffic cones: the top row reads 10cm以上 in Japanese, the bottom row reads over 10 cm. in English" width="1080" height="408" loading="lazy">
+      <figcaption>Before: REROLL's size signs. After: the same signs with your US disc added. Both captured from Rock and Reroll.</figcaption>
+      <div class="hear"><span>One pickup voice, REROLL (Japanese):</span> <audio controls preload="none" src="reroll-pickup.mp3"></audio></div>
+      <div class="hear"><span>The same pickup, US disc (English):</span> <audio controls preload="none" src="us-pickup.mp3"></audio></div>
+    </figure>
+    <div class="need"><span class="sign">!</span><span>You need Katamari Damacy REROLL from Steam.<small>The download has none of the game in it. Everything comes from your copy.</small></span></div>
+  </section>
+
+  <section class="box" id="new">
+    <h2>What's new</h2>
+    <p class="macyes"><strong>We got Mac support!!!</strong><span>REROLL never came out for the Mac. Now it runs on one: a real, native Apple silicon app, with no Wine, no CrossOver and no Windows anywhere. Everything below is a bonus.</span><img src="shot-mac.webp" alt="A MacBook with Rock and Reroll on its screen: a big katamari on a flower lawn by the sea, a cow and the Prince" width="1520" height="900"></p>
+    <p>Screenshots from testing builds.</p>
+    <div class="shots">
+      <figure><img src="shot-autosave.jpg" alt="A card with the Prince pushing a katamari: The game saves by itself when you come back to Home Planet" width="1290" height="726" loading="lazy"><figcaption><b>Autosave.</b> REROLL saves only when you do it yourself. Now the game also saves when you come back to the Prince's planet. A little flower tells you that it saved. (Are all three slots full when you start a new game? Save once at your house first.)</figcaption></figure>
+      <figure><img src="shot-title.jpg" alt="The title's save screen with the Prince by his katamari and the words Continuing m in 2, the number inside a small pink countdown circle" width="1290" height="726" loading="lazy"><figcaption><b>Autoload.</b> Open the game, and it continues from your last save after a short countdown. To pick another save, move during the countdown.</figcaption></figure>
+    </div>
+    <p><b>The tutorial shows what you're holding.</b> REROLL only draws a PC keyboard, a PlayStation 4 controller or an Xbox one.</p>
+    <div class="shots trio">
+      <figure><img src="shot-keyboard.jpg" alt="The first tutorial with a Mac keyboard drawn at the bottom, W and I lit in yellow and Roll forward highlighted" width="1290" height="726" loading="lazy"><figcaption><b>Your Mac keyboard,</b> in your own layout. The keys light up while you hold them.</figcaption></figure>
+      <figure><img src="shot-ps5.jpg" alt="The tutorial with a white PlayStation 5 DualSense controller in front of the Prince and his katamari" width="1290" height="726" loading="lazy"><figcaption><b>PlayStation 5:</b> the DualSense.</figcaption></figure>
+      <figure><img src="shot-ps3.jpg" alt="The tutorial with a black PlayStation 3 controller in front of the Prince and his katamari" width="1290" height="726" loading="lazy"><figcaption><b>PlayStation 3:</b> Sixaxis and DualShock 3, over USB.</figcaption></figure>
+    </div>
+    <div class="shots">
+      <figure class="wide"><img src="shot-buttons.jpg" alt="Two rows of the same pause prompts: a pink square and a green triangle on top, a blue X and a yellow Y below" width="1290" height="171" loading="lazy"><figcaption><b>Button symbols in color.</b> In REROLL they're all white. We wanted them to match the colorful look of the PS2 original. PlayStation on top, Xbox below.</figcaption></figure>
+    </div>
+    <p><b>A quick menu for the Prince's planet and the Earth.</b> In REROLL, you walk around the globe until you find a place. Now you can pick the place from a list, and the Prince goes there by himself.</p>
+    <div class="shots">
+      <figure><img src="shot-quickmenu.jpg" alt="The Prince's planet with a striped menu listing Home Planet, Make a Star, Make a Constellation, Eternal, Moon Memorial and Ending" width="1290" height="726" loading="lazy"><figcaption><b>One list for everything</b> you've unlocked, on both globes.</figcaption></figure>
+      <figure><img src="shot-quickmenu-spot.jpg" alt="The menu open on Home Planet with Collection picked, and the tree lit up on the Prince's planet" width="1290" height="726" loading="lazy"><figcaption><b>On the Prince's planet:</b> presents, your collection, sound, saves and controls.</figcaption></figure>
+      <figure><img src="shot-quickmenu-star.jpg" alt="The Earth with a menu of levels from Make a Star 1 to Make the Moon; Make a Star 5 is picked and the Prince stands on it" width="1290" height="726" loading="lazy"><figcaption><b>On the Earth:</b> every star, up to the Moon.</figcaption></figure>
+      <figure><img src="shot-quickmenu-constellation.jpg" alt="The Earth with a menu of constellations; Make Corona Borealis is picked and its picture, a crown, shows next to the globe" width="1290" height="726" loading="lazy"><figcaption><b>The constellations too.</b></figcaption></figure>
+    </div>
+    <div class="shots">
+      <figure><img src="shot-pause.jpg" alt="The pause screen with keyboard keys for Retry, Settings, Back and Go to HOME PLANET" width="1290" height="726" loading="lazy"><figcaption><b>Retry and Settings on the Pause screen.</b> No trip back to the planet to start a level over.</figcaption></figure>
+      <figure><img src="shot-settings.jpg" alt="The Settings window's Presentation page with switches for wide windows, controllers, button colors and more" width="1290" height="889" loading="lazy"><figcaption><b>Switches for most of the things we added.</b> Don't like one? Turn it off.</figcaption></figure>
+    </div>
+    <ul>
+      <li><b>HD rumble on a DualSense, on the Mac.</b> Feel the bumps, landings, splashes, spins and pickups through the controller's haptics. It plays the Switch version's real HD Rumble data. That data is in the PC version's files too, but REROLL never uses it there. So it comes straight from your own copy. To use it, connect a DualSense and keep Vibration on.</li>
+      <li><b>Retina and HiDPI:</b> text and menus are drawn at your screen's own pixels, so they're sharp. (Full screen on a 16-inch MacBook Pro or a 4K or 5K screen is drawn a bit smaller and scaled up, to stay smooth.)</li>
+      <li>On a keyboard, <kbd>Esc</kbd> pauses, and the King talks about the keyboard in the first tutorial, not about a controller's vibration. On Windows, <kbd>Alt</kbd>+<kbd>Enter</kbd> switches full screen.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="solved">
+    <h2>REROLL problems, solved</h2>
+    <p>Things REROLL lost from the PlayStation 2 game, or got wrong itself.</p>
+    <p><b>The shadow.</b> In REROLL, the shadow is a flat blob under the katamari. Now it follows the ground, like on the PS2.</p>
+    <div class="shots">
+      <figure class="wide"><img src="shot-shadow.jpg" alt="The katamari on the edge of a kerb, twice: before, there is only a small flat blob on the street; after, its shadow runs down the side of the kerb onto the street" width="1290" height="455" loading="lazy"><figcaption>Both pictures are from Rock and Reroll; the first has REROLL's flat blob switched back on.</figcaption></figure>
+    </div>
+    <p><b>The background blur.</b> The PS2 game softly blurred things far away. REROLL doesn't. Now the blur is back. You can turn it off in Display Settings.</p>
+    <div class="shots">
+      <figure class="wide"><img src="shot-blur.jpg" alt="A katamari on a picnic table above the town, twice: before, the houses and trees behind it are all sharp; after, they are softly blurred" width="1290" height="455" loading="lazy"><figcaption>Both pictures are from Rock and Reroll, with the blur off and on.</figcaption></figure>
+    </div>
+    <p class="fine">Credit to The0x539's <a href="https://github.com/The0x539/KatamariMods" target="_blank" rel="noopener">KatamariMods</a> for documenting what REROLL lost with the shadow and the blur. Those mods have their own fixes for REROLL on Windows. The ones here are separate, and none of their code is used.</p>
+    <p><b>Stiff windows and black bars.</b> You can't drag REROLL's window to a new size. You pick a size from a list, and every size on it is 16:9. Now you can drag the window to nearly any size and shape. Levels fill it, from 4:3 (like the PS2 original) to ultrawide.</p>
+    <div class="shapes shots">
+      <figure><img src="shot-4x3.jpg" alt="A level filling a 4:3 window: the Prince and his katamari on a mosquito coil, a mouse nearby" width="960" height="720" loading="lazy"><figcaption><b>4:3</b>, like the PS2 original.</figcaption></figure>
+      <figure><img src="shot-ultrawide.jpg" alt="A level filling a 21:9 window: a big katamari on a flower lawn, bumping into a cow" width="1680" height="720" loading="lazy"><figcaption><b>Ultrawide</b>, 21:9.</figcaption></figure>
+    </div>
+    <ul>
+      <li><b>30 frames a second.</b> In REROLL, everything moves at 30 frames a second. Now everything moves at a smooth 60, hardware permitting.</li>
+      <li><b>The missing song.</b> The Eternal levels play a random song, but REROLL never picks Que Sera Sera. It's an off-by-one error: the list has ten songs, and REROLL picks only from the first nine. Now the game can pick all ten.</li>
+    </ul>
+    <p><b>Countries after Make the Moon.</b> In the credits, you roll up the countries of the world. A few had the wrong name or flag:</p>
+    <ul>
+      <li><b>Guyana</b> was called Ghana. The real Ghana is there too, so you got two of them.</li>
+      <li><b>The Central African Republic</b> was just called Africa.</li>
+      <li><b>Turkey</b>, in German, was Truthahn: the bird, not the country. Now it's Türkei.</li>
+      <li><b>The Comoros</b> had a flag that was replaced in 2001. Now they have the one from 2004.</li>
+    </ul>
+    <p class="fine">The list itself is still the world of 2004, when the first game came out. The names Ghana and Africa, and the old Comoros flag, were already in the PS2 game's USA version.</p>
+    <p><b>Localization slips.</b> We only fix clear mistakes. The King still talks like the King.</p>
+    <ul>
+      <li>The King says 1.5m or 1,5m, whichever your computer's number format uses. In REROLL, he always says 1.5m.</li>
+      <li>Small typing errors are gone: a bracket where the French word "à" belongs, a missing exclamation mark in Spanish, a bracket that never closes in English, and words that were there twice.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="ai">
+    <h2>Built with AI</h2>
+    <p><b>Rock and Reroll was built with heavy AI assistance.</b> Most of its code, tools and writing (this page included) came from AI coding agents, <b>Anthropic's Claude</b> and <b>OpenAI's GPT</b> models. One human chose what to build, played it, checked the results and said "no, not like that" a lot.</p>
+    <p><b>Why use AI at all?</b> I wanted AI to bring the original work forward, not to replace it: to help a game I love run well on the computers we use today, with its own art, music and design front and center. To me, preservation also means accessibility: a game only stays alive if people can actually play it on the computers they have.</p>
+    <div class="need"><span class="sign">!</span><span>If you'd rather not use AI-written software, that's a fair choice, and we'd rather you knew before downloading.</span></div>
+    <p>What that means for you:</p>
+    <ul>
+      <li><b>The human part is the look and feel.</b> I don't know much about the technical internals. What I pay close attention to is how things should look and feel from a high level: as a player, as a Mac user, and as a gamer who appreciates polish, so that it's a great time to play.</li>
+      <li><b>It has been tested a lot, by machines and by a human.</b> Nobody read every line of code, so testing is how it gets checked, and that was no small feat:
+        <ul class="stars">
+          <li>37 scenes from all over the game, set up the same way in REROLL and in Rock and Reroll, and compared against more than 2,500 screenshots of the real thing.</li>
+          <li>Recorded play sessions replayed step by step against REROLL's own simulation.</li>
+          <li>Dozens of automated checks, and levels loaded hundreds of times to catch crashes and leaks.</li>
+          <li>And me, actually playing it, because a machine can't tell you when something feels off.</li>
+        </ul></li>
+      <li><b>AI may be used to extend art</b> where REROLL's own pictures don't cover a new need: wider screens than 16:9 (like the HUD's Earth reaching the edge of an ultrawide window), future VR support, tutorial pictures for controllers REROLL never showed, and so on. Only the new pixels ship. They're stitched onto your own copy's pictures when the game runs, and how each was made is written down.</li>
+      <li>Bugs can be odd: something very specific may be right while something obvious is wrong. Please report what you see, though replies aren't promised (<a href="#warranty">see below</a>).</li>
+      <li>The game's physics and rules run on <b><a href="https://github.com/nelsonjchen/cleanroll" target="_blank" rel="noopener">Cleanroll</a></b>, a from-scratch rewrite of REROLL's simulation made clean-room style: one group of agents described the original's behavior in writing, and a separate group wrote the code from those descriptions and recorded test results. On every recorded test it matches the original exactly, down to the last bit. It exists for two reasons: it can be shared freely, unlike REROLL's own simulation code, and it runs fast natively on other hardware too, like future platforms such as the Quest 2.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="mac">
+    <h2>Mac first, on purpose</h2>
+    <p>The simple reason: my girlfriend and I both use Macs every day. The Mac version needs <b>Apple silicon</b> (M1 and newer), and it runs <b>natively</b>. REROLL is a Windows game, and on a Mac you'd normally play it through Wine or CrossOver. Rock and Reroll is built to feel like a real Mac game instead:</p>
+    <ul>
+      <li><b>Native.</b> Nothing Windows underneath, and no Rosetta translation either.</li>
+      <li><b>Apple silicon only, for now.</b> Intel Macs aren't supported: our Mac builds are for Apple silicon only.</li>
+      <li><b>Mac manners.</b> <kbd>⌘</kbd><kbd>,</kbd> opens Settings, saves live in your Library folder, and full screen doesn't change your desktop's resolution.</li>
+      <li><b>Most controllers should work.</b> The tutorial shows the one you're holding: DualSense, PlayStation 4, PlayStation 3, Xbox or Switch Pro. Elsewhere, a Switch Pro pad gets Xbox buttons, like in REROLL.</li>
+    </ul>
+    <p>The fine print:</p>
+    <ul>
+      <li>Performance: your mileage may vary. Mac screens have a lot of pixels, and running the game at that resolution can be taxing.</li>
+      <li>The game's window can be any shape from 4:3 to 32:9, but not square or tall. Films and the King's talk keep their black bars. We haven't checked every screen in ultrawide, and we're not working on it anymore.</li>
+      <li>For the best HD rumble, use a USB cable. Over Bluetooth, macOS passes on only about 70% of it.</li>
+    </ul>
+    <p><b>Windows too, best effort.</b> There's a Windows version as well, but Windows isn't our target. Expect many more bugs there than on the Mac. We build and test on a Mac, and we test the Windows version much less, on just one PC. You can report bugs on the <a href="https://github.com/nelsonjchen/rocknreroll/issues" target="_blank" rel="noopener">issue tracker</a>, but read <a href="#warranty">No warranty, no promises</a> first: I may not get to them.</p>
+    <p>Windows players get nearly everything in <a href="#new">What's new</a> and <a href="#solved">REROLL problems, solved</a>, except the HD rumble, which is only on the Mac.</p>
+    <figure class="us">
+      <img src="windows-4x3.jpg" alt="The first level at the same moment in a 4:3 window on Windows: before, REROLL shows a 16:9 picture with black bars above and below; after, Rock and Reroll fills the window" width="1290" height="524" loading="lazy">
+      <figcaption>The same moment in a 4:3 window on Windows. Before: REROLL, with black bars. After: Rock and Reroll fills it.</figcaption>
+    </figure>
+    <p class="fine">Also tried there: setup, the installer, the quick menu, the options and Settings, full screen with <kbd>Alt</kbd>+<kbd>Enter</kbd>, autosave, and two levels, with Retry. In, but not yet tried on Windows: real controllers and their tutorial pictures; the US PS2 extras; and the Que Sera Sera fix.</p>
+    <p class="fine">VR is only an experiment so far (see the <a href="#roadmap">Roadmap</a>).</p>
+  </section>
+
+  <section class="box" id="how">
+    <h2>How it works</h2>
+    <ol class="walk">
+      <li><b>Get REROLL on Steam.</b> Buy <a href="https://store.steampowered.com/app/848350/" target="_blank" rel="noopener">Katamari Damacy REROLL</a> if you don't have it yet. Steam sells it for Windows, but you can buy it on a Mac too.</li>
+      <li><b>Install Rock and Reroll.</b> <a href="#download">Download</a> the version for your computer.
+        <div class="os">
+          <div><b class="on mac">On a Mac</b> <p>Open the disk image. Drag Rock and Reroll into Applications. Then open it from there.</p></div>
+          <div><b class="on win">On Windows</b> <p>Open the installer, the <code>windows-x64-setup.exe</code> file, and follow its steps. It isn't signed, so Windows may warn you: choose <b>More info</b>, then <b>Run anyway</b>. Rather not install? Take the zip: unzip the whole folder and open <code>rocknreroll.exe</code>.</p></div>
+        </div></li>
+      <li><b>Let setup find your copy.</b> Setup needs REROLL's files on your computer. If Steam already put them there, setup finds them by itself, and you can skip to step 4.
+        <div class="os">
+          <div><b class="on mac">On a Mac</b> <p>Steam won't install a Windows game on a Mac, but it can still download the files:</p>
+        <ol class="sub">
+          <li>Open Steam. Sign in with the account that owns REROLL.</li>
+          <li>Open your normal web browser (Safari, Chrome…), not the browser inside Steam.</li>
+          <li>Paste <code id="steam-console">steam://nav/console</code> <span class="copy"><button type="button" command="--copy" commandfor="steam-console">Copy<span class="hush"> the Steam address</span></button><span class="tip" role="status"></span></span> into its address bar and press Return.</li>
+          <li>If the browser asks, let it open Steam. Steam shows its console.</li>
+          <li>Paste <code id="steam-depot">download_depot 848350 848351</code> <span class="copy"><button type="button" command="--copy" commandfor="steam-depot">Copy<span class="hush"> the Steam console line</span></button><span class="tip" role="status"></span></span> into the console and press Return. (Setup has a button for this line too.)</li>
+          <li>Wait until Steam finishes the download.</li>
+          <li>Go back to setup. It finds the files by itself.</li>
+        </ol>
+            <p>Do you also have REROLL on a Windows PC? Then you can copy its game folder to your Mac and drop it onto setup instead.</p></div>
+          <div><b class="on win">On Windows</b> <p>Install REROLL with Steam, like any other game. Then go back to setup.</p></div>
+        </div></li>
+      <li><b>Add your US PS2 disc, if you like.</b> This step is optional. Use an .iso file, or put the disc in a USB DVD drive. The disc brings back the US voice dub, pickup voices and English size signs.</li>
+      <li><b>Pick how it plays.</b> Choose one of two presets:
+        <div class="presets">
+          <div><b>Chef's choice</b> <small>(the default)</small>
+            <ul>
+              <li>Smooth 60 fps motion. The game still thinks at 30 Hz, like REROLL; the frames in between are drawn.</li>
+              <li>Autosave and autoload.</li>
+              <li>The picture fills the window, from 4:3 to 32:9.</li>
+              <li>The quick menu, Retry on the Pause screen, and colored button symbols.</li>
+              <li>A smoothly turning Earth on the Prince's planet.</li>
+              <li>Tutorial pictures that match the Easy controls.</li>
+              <li>With a US PS2 disc: the US dub, pickup voices and English signs.</li>
+            </ul>
+          </div>
+          <div><b>Original REROLL</b> <small>(as shipped)</small>
+            <ul>
+              <li>30 Hz motion, the way REROLL draws it.</li>
+              <li>REROLL's own save-slot menu.</li>
+              <li>A 16:9 picture, with black bars in other windows.</li>
+              <li>Not much else added. The PS2-style shadow stays, and so does the background blur until you turn it off.</li>
+            </ul>
+          </div>
+        </div>
+        You can mix and match: change any single option now, or later in Settings.</li>
+      <li><b>Build.</b> Setup turns your copy's code and data into the new game, right on your computer. This takes a minute or two, and you do it only once. If you quit during the build, setup continues where it stopped. After an app update, there's a quick rebuild.</li>
+      <li><b>Roll.</b> From now on, Rock and Reroll opens straight into the game. To open Settings at any time, press <kbd>⌘</kbd><kbd>,</kbd> on a Mac or <kbd>Ctrl</kbd><kbd>,</kbd> on Windows. Your saves stay on your computer.</li>
+    </ol>
+  </section>
+
+  <section class="box dl" id="download">
+    <h2>Download</h2>
+    <a class="btn" href="https://github.com/nelsonjchen/rocknreroll/releases" target="_blank" rel="noopener">⬇ Download for macOS</a>
+    <p class="fine">Version 0.1 alpha · macOS 27 or later · Apple silicon (M1 and newer)</p>
+    <a class="btn pc" href="https://github.com/nelsonjchen/rocknreroll/releases" target="_blank" rel="noopener">⬇ Download for Windows</a>
+    <p class="fine"><b>Windows is far less polished, and it may not even run on your PC.</b> Expect more bugs there. We make this for the Mac, and we test it much less on Windows. You need Windows 10 or 11, 64-bit. Take the installer (<code>windows-x64-setup.exe</code>), or the zip if you'd rather not install anything. The <a href="https://github.com/nelsonjchen/rocknreroll/blob/v0.1.0/docs/windows-guide.md" target="_blank" rel="noopener">Windows guide</a> has the details.</p>
+    <p class="fine">Source code: <a href="https://github.com/nelsonjchen/rocknreroll" target="_blank" rel="noopener">Rock and Reroll</a> (GPL-3.0) · <a href="https://github.com/nelsonjchen/cleanroll" target="_blank" rel="noopener">Cleanroll</a> (LGPL-3.0)</p>
+    <div class="need"><span class="sign">!</span><span>Rock and Reroll doesn't work without REROLL from Steam. Make sure you own it before you download.<small>Steam sells it for Windows, but you can buy it on a Mac too. Setup shows you how to download its files. <a href="https://store.steampowered.com/app/848350/" target="_blank" rel="noopener">Katamari Damacy REROLL on Steam</a></small></span></div>
+  </section>
+
+  <section class="box" id="why-kd1">
+    <h2>Why the first one?</h2>
+    <p>So… this part is just my opinion; take it with a grain of salt. <a href="https://en.wikipedia.org/wiki/Katamari_Damacy" target="_blank" rel="noopener">Katamari Damacy</a> (2004) is my favorite Katamari, and REROLL is its remaster, so it's the one I wanted running properly on my Mac. The sequels kept the ball and the King, but to me they never quite kept the look and the feeling of the first one. Here's what I mean.</p>
+    <h3>Made freely, kept calm</h3>
+    <p><b><a href="https://en.wikipedia.org/wiki/Keita_Takahashi" target="_blank" rel="noopener">Keita Takahashi</a></b> made it through the side door: an artist at Namco with no way to pitch a game, working through the company's student game lab with about ten students and three engineers saved from layoffs. Nobody expected much, so it got to be exactly what it wanted to be. For the whole story, watch <a href="https://www.youtube.com/watch?v=oBCQKpTD2_4" target="_blank" rel="noopener">The History of Katamari Damacy</a> by Rewind Arcade on YouTube.</p>
+    <p>And it's calm. You have a deadline and a cosmos to save, but the world doesn't mind you: it just goes about its day while you roll through someone's house on a lazy afternoon, a lounge song playing. The Prince just wants to please the King.</p>
+    <p>The sequel, <i><a href="https://en.wikipedia.org/wiki/We_Love_Katamari" target="_blank" rel="noopener">We Love Katamari</a></i>, which Takahashi only made because Namco would make it anyway, is about pleasing the fans, and its world is very much shouting at you. The series has kept trying to please everyone since: more modes, more stuff, more of everything. Somewhere in there it lost its chill.</p>
+    <h3>Everyday Japanese life</h3>
+    <p>You start in an ordinary home and roll up thumbtacks, caramels and mahjong tiles before you reach the garden, the neighborhood, then the town. The places feel real, like rolling up someone's actual daily life, and the humor comes from the same place, straight out of Japanese culture and not sanded down to suit everyone, yet it stays low-key about it, never cranked up or crammed full. The later games start trying to depict everything, reaching for places and things far beyond those humble Japanese roots, and some of that homeliness gets lost. (Yes, I'm a bit of a <a href="https://en.wikipedia.org/wiki/Weeaboo" target="_blank" rel="noopener">weeaboo</a> about this part.)</p>
+    <h3>The Hoshino family</h3>
+    <p>Between levels, a family learns from the TV news that the stars have gone, and young Michiru feels each one come back. What the King and the Prince are up to is far bigger than the Hoshinos, and you can feel it: they're ordinary people living under a cosmic mess they'll never fully understand. That's what gives the game its sense of scale. In the later games, the other characters get as big and loud as the royals themselves, and the scale shrinks with it.</p>
+    <p class="sig">— <a href="https://mindflakes.com" target="_blank" rel="noopener">Nelson</a></p>
+  </section>
+
+  <section class="box" id="roadmap">
+    <h2>Roadmap</h2>
+    <div class="need"><span class="sign">!</span><span>Reminder: this project is already considered abandoned. 🙂<small>It does what it was made for. Anything below happens only if I feel like it, so please don't wait for it.</small></span></div>
+    <p>So the roadmap is short, on purpose.</p>
+    <h3>Maybe next: a little We Love Katamari, brought back</h3>
+    <p>One thing borrowed from the sequel, <i>We Love Katamari</i>, that I might still get to:</p>
+    <ul class="stars">
+      <li><b>Co-op.</b> Two players rolling one katamari together on the couch.</li>
+    </ul>
+    <p><b>Where two-player is now:</b> VS mode is in, but it has had much less testing than single-player, so expect rough edges. It probably won't get much more attention: if we do more for two players, it'll be co-op.</p>
+    <h3>After that: probably nothing</h3>
+    <p>That's likely the end of my own interest. Past that, the project should be considered finished (see <a href="#warranty">No warranty, no promises</a>).</p>
+    <h3>Out of scope: modding</h3>
+    <p>Mod support probably won't happen here. Rock and Reroll is free software under the GPL, though, so you're welcome to fork it and take it wherever you like.</p>
+    <h3>Someday, maybe (if someone else picks it up)</h3>
+    <p>Ideas left on the table. None of these are promises.</p>
+    <ul class="stars">
+      <li><b>VR on Meta Quest.</b> An experimental Quest 2 version already runs, but its performance hasn't been good enough yet. A Quest 3 version, and <b>other VR headsets</b> after it, would come next.</li>
+      <li><b>A gentler tutorial</b> for the simple, non-tank rolling controls.</li>
+      <li><b>Joy-Con support.</b> I'm doubtful about this one. Two Joy-Cons are really two separate controllers, and when you hold the pair, the sticks aren't level anyway.</li>
+      <li><b>An "exact original" mode.</b> Rock and Reroll normally uses <a href="https://github.com/nelsonjchen/cleanroll" target="_blank" rel="noopener">Cleanroll</a>, a clean-room rewrite of REROLL's simulation. This mode would instead take the simulation library from your own copy of REROLL and recompile its Windows machine code for your Mac. It's a sloppy recompile, made without any source code, and it runs about twice as slow, but it behaves exactly like the original, because it is the original. It isn't done because the tools it needs to compile are heavy, and some can't be shipped with the app.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="log">
+    <h2>Update log</h2>
+    <div class="log">
+      <div><time datetime="2026-12-23">2026.12.23</time><span>Keys light up in the tutorial's keyboard picture, and Esc pauses. <span class="new">NEW</span></span></div>
+      <div><time datetime="2026-12-22">2026.12.22</time><span>Your own Mac keyboard in the tutorial, and button symbols in color.</span></div>
+      <div><time datetime="2026-12-21">2026.12.21</time><span>Autoload counts down before it continues your last game, autosave tells you when it saved, and the tutorial knows PlayStation 3 controllers.</span></div>
+      <div><time datetime="2026-12-20">2026.12.20</time><span>The quick menu for the Prince's planet and the Earth.</span></div>
+      <div><time datetime="2026-12-06">2026.12.06</time><span>DualSense HD rumble: the Switch version's Joy-Con rumble clips, on a DualSense.</span></div>
+      <div><time datetime="2026-12">2026.12</time><span>Alpha coming together. This page goes up.</span></div>
+      <div><time datetime="2026-11-29">2026.11.29</time><span><a href="https://github.com/nelsonjchen/cleanroll" target="_blank" rel="noopener">Cleanroll</a> matches the original on every recorded test.</span></div>
+      <div><time datetime="2026-11-24">2026.11.24</time><span>First signed and notarized Mac build, in a pink disk image.</span></div>
+      <div><time datetime="2026-11-14">2026.11.14</time><span>Release plan agreed: one Mac app that converts your own copy.</span></div>
+      <div><time datetime="2026-10-03">2026.10.03</time><span>Project started.</span></div>
+    </div>
+  </section>
+
+  <section class="box" id="faq">
+    <h2>FAQ</h2>
+    <h3>Will my Switch, PlayStation, Xbox or Game Pass copy work?</h3>
+    <p>No. It needs the Windows version from Steam; that's the copy whose files it knows how to read.</p>
+    <h3>Can I bring over my saves from REROLL on Windows?</h3>
+    <p>It worked in our tests, but only into a save slot that Rock and Reroll hasn't used yet. The <a href="https://github.com/nelsonjchen/rocknreroll/blob/v0.1.0/docs/builder-help.md#save-files" target="_blank" rel="noopener">setup help</a> says which file goes where. Keep a copy of your save.</p>
+    <h3>Keyboard or controller?</h3>
+    <p>A controller, ideally one with its two sticks side by side at the same height, like a PlayStation pad or Valve's <a href="https://store.steampowered.com/hardware/steamcontroller" target="_blank" rel="noopener">Steam Controller</a>. The game steers with both sticks at once, like pushing with two hands, and that feels most natural when they're level. The keyboard works too, the tutorial shows your own keys, and <kbd>Esc</kbd> pauses. It's mostly been tested with simulated key presses, though, not by hand.</p>
+    <h3>How much disk space does it need?</h3>
+    <p>About 3.5 GB in all: around 3.1 GB for REROLL's Windows files, about 200 MB for the app, and roughly 100 MB for what setup converts. Don't delete REROLL's files after setup: the game reads from them.</p>
+    <h3>Where do my saves go?</h3>
+    <p>Everything Rock and Reroll makes, including your saves, lives in <code>~/Library/Application Support/Rock and Reroll</code> (on Windows, <code>%APPDATA%\Rock and Reroll</code>).</p>
+    <h3>How do I uninstall?</h3>
+    <ol class="sub">
+      <li>In Finder, choose <b>Go → Go to Folder…</b>, paste <code>~/Library/Application Support</code> and press Return.</li>
+      <li>Find the <b>Rock and Reroll</b> folder. Your saves are in it. If you want to keep them, copy the folder to another place first.</li>
+      <li>Drag the <b>Rock and Reroll</b> folder to the Trash.</li>
+      <li>Drag the <b>Rock and Reroll</b> app from your Applications folder to the Trash.</li>
+      <li>REROLL's Windows files are Steam's. If you don't need them anymore, delete <code>~/Library/Application Support/Steam/steamapps/content/app_848350</code> the same way.</li>
+    </ol>
+    <p>On Windows, uninstall it in Windows' <b>Settings → Apps</b>, like any other app. If you used the zip, delete the app's folder instead. Your saves stay in <code>%APPDATA%\Rock and Reroll</code>. To remove them too, delete that folder.</p>
+    <h3>Why not just play REROLL in CrossOver or Wine?</h3>
+    <p>You can. Rock and Reroll is for people who want a native Mac app instead: smooth 60 fps, sharp on Retina, nearly any window shape. See <a href="#mac">Mac first, on purpose</a>.</p>
+    <h3>Is this legal? Is any of Bandai Namco's game in the download?</h3>
+    <p>None of the game is in the download, and that's by design. Everything comes from the copy you bought, and the whole project tries to stay as close to the original as is legally OK. It's a fan project, not affiliated with Bandai Namco.</p>
+  </section>
+
+  <section class="box" id="warranty">
+    <h2>No warranty, no promises</h2>
+    <p class="shout">THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. IF IT BREAKS, YOU GET TO KEEP BOTH PIECES.</p>
+    <p>Rock and Reroll is free software under the GNU GPL version 3, and <a href="https://github.com/nelsonjchen/cleanroll" target="_blank" rel="noopener">Cleanroll</a> under the GNU LGPL version 3. It's an alpha written mostly by AI, so things may break and some screens may look a little off. That includes your saves. I can't promise that the game always writes them correctly, or that they'll work in a later version. Back them up (<a href="#faq">where they are</a>).</p>
+    <p><b>It's a personal project, shared as is.</b> In a way it's already abandoned, apart from my own interests: we work on what I want for my own play, and fix the bugs I run into. I might not get to yours. I won't chase bug reports, and I can't promise to look at pull requests either. If you want a change, fork it.</p>
+    <p><b>Issues are welcome, answers aren't promised.</b> You're welcome to file bugs on the project's <a href="https://github.com/nelsonjchen/rocknreroll/issues" target="_blank" rel="noopener">issue tracker</a>; they're a useful record for everyone. They may not get a reply or a fix, though.</p>
+    <p><b>Want something changed or added?</b> Please don't wait on me. Code it yourself, or point an AI agent at it and make it happen; that's how most of this was built anyway. The source is GPL, so your fork is yours to share.</p>
+    <p>Please don't post, ask for or share game files or converted data anywhere around this project. Rock and Reroll only ever works from the copy you bought.</p>
+  </section>
+
+  <section class="box" id="hood">
+    <h2>Under the hood</h2>
+    <p>This isn't a remake, and it isn't an emulator. REROLL's own game code runs here, and it still thinks it's inside Unity. There's no Unity. We never had the source code either, so this is probably one of the crazier Unity-to-Godot ports out there. From top to bottom:</p>
+    <ul class="stack">
+      <li><b>REROLL's game code <small>from your copy</small></b>About 330 files of C#. Setup turns the compiled code back into source, applies our changes, and builds it again on your computer.</li>
+      <li><b>A pretend Unity <small>made by us</small></b>About 12,000 lines that answer whenever the game asks Unity for something: objects, animation, menus, sound, controllers. Behind it, more of our code passes the work on to Godot.</li>
+      <li><b><a href="https://github.com/nelsonjchen/cleanroll" target="_blank" rel="noopener">Cleanroll</a> <small>made by us</small></b>The rolling, the picking up and the bumping into things. In REROLL that's a separate Windows library, so we wrote a new one in Rust.</li>
+      <li><b>Godot, on .NET <small>patched by us</small></b>Opens the window, draws the picture, plays the sound and reads the controllers. REROLL's code was built for Unity's old Mono; here it runs on today's .NET.</li>
+    </ul>
+    <p><b>We even patch Godot itself, and it's a hack.</b> Godot's C# library sometimes gives the engine the address of an object without holding on to it. If .NET's memory cleanup moves that object at the wrong moment, the engine writes over whatever is there now, and the game crashes later, seemingly at random. So our build takes Godot's finished library and rewrites those few spots to pin the object in place until the engine is done with it.</p>
+    <p><a href="https://github.com/godotengine/godot/issues/125385" target="_blank" rel="noopener">This report</a> explains the bug, but it was closed because AI wrote it. <a href="https://github.com/godotengine/godot/issues/82414" target="_blank" rel="noopener">Two</a> <a href="https://github.com/godotengine/godot/issues/123707" target="_blank" rel="noopener">others</a> look like the same crash. Our fix was made with AI too, so it will probably never make it back into Godot.</p>
+    <p>The models, pictures and music are REROLL's too. They stay in your REROLL folder, and the game reads them from there.</p>
+  </section>
+
+  <section class="box" id="credits">
+    <h2>Credits</h2>
+    <p>Rock and Reroll was built by AI and stands on a lot of free software. Thank you to everyone who makes it.</p>
+    <ul>
+      <li><b><a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude</a></b> by Anthropic (mostly Opus 5.5 and Opus 5.6, in Claude Code) and OpenAI's <b>GPT</b> models (in <a href="https://openai.com/codex/" target="_blank" rel="noopener">Codex</a>), which wrote most of the code, the tools and this page. <a href="#ai">More on that above</a>.</li>
+      <li><b>FLUX.2 [klein] 4B</b> by Black Forest Labs, the AI that painted the extra bits of art for wide screens. Apache 2.0 license.</li>
+      <li><b><a href="https://godotengine.org" target="_blank" rel="noopener">Godot Engine</a></b>, the game engine everything runs in, using its <b>.NET build</b> for C#. MIT license.</li>
+      <li><b><a href="https://dotnet.microsoft.com" target="_blank" rel="noopener">.NET</a></b>, the runtime under Godot's C# side, with <b>Roslyn</b> (the C# compiler that rebuilds the game code on your Mac). MIT license.</li>
+      <li><b>ICSharpCode.Decompiler</b>, <b>Mono.Cecil</b> and <b>AssetsTools.NET</b>, which read your copy's code and data. MIT license.</li>
+      <li><b>NVorbis</b> and <b>pl_mpeg</b> for sound and films, and <b>zstd</b> for compression. MIT and BSD licenses.</li>
+      <li><b>UnityPy</b>, whose class layouts help read REROLL's data files. MIT license.</li>
+      <li><b>Rust</b>, which <a href="https://github.com/nelsonjchen/cleanroll" target="_blank" rel="noopener">Cleanroll</a> is written in.</li>
+      <li><b><a href="https://github.com/graftss/OpenKDSim" target="_blank" rel="noopener">OpenKDSim</a></b> by graftss, an open reimplementation of REROLL's simulation. Early versions of Rock and Reroll used it as a base and proof of concept. OpenKDSim has no license and wasn't written clean-room, so <a href="https://github.com/nelsonjchen/cleanroll" target="_blank" rel="noopener">Cleanroll</a> takes no code from it and was written from scratch.</li>
+      <li><b><a href="https://github.com/The0x539/KatamariMods" target="_blank" rel="noopener">The0x539's KatamariMods</a></b>, for documenting what REROLL lost from the PS2 game, like the background blur (depth of field) and the shadow that follows the ground. Their mods fix these in the original REROLL release. Our fixes are separate and use none of their code. The shadow even works in a different way: their mod tilts REROLL's flat shadow to match the slope, while ours follows how the PS2 game does it and darkens whatever is under the katamari, bumps, steps and edges included. The blur borrows a few of their ideas, such as what stays in focus.</li>
+      <li><b><a href="https://apps.sdore.me/SAxense" target="_blank" rel="noopener">SAxense</a></b> by egormanga, whose report layout the DualSense's Bluetooth haptics follow. MPL 2.0 license.</li>
+      <li>The <b>DualSense picture</b> in the tutorial is rendered from a modified <a href="https://sketchfab.com/3d-models/ps5-controller-b7bb9c5102a04cb0b1966c6d02bad7d6" target="_blank" rel="noopener">PS5 Controller</a> model by <a href="https://sketchfab.com/taohidanimation" target="_blank" rel="noopener">Taohid Animation</a>. CC BY 4.0, and so is the picture. PlayStation and DualSense are Sony Interactive Entertainment trademarks.</li>
+      <li><b>Mochiy Pop One</b>, <b>Nunito</b> and <b>DotGothic16</b>, the fonts on this page; the first two are on the disk image too. SIL Open Font License.</li>
+    </ul>
+    <p class="fine">Katamari Damacy and Katamari Damacy REROLL are by Bandai Namco. Rock and Reroll is a fan project and isn't affiliated with or endorsed by them or by any project above.</p>
+  </section>
+
+  <footer>
+    <span>Rock and Reroll is a fan project. It is not affiliated with or endorsed by Bandai Namco.</span>
+    <span>Katamari Damacy REROLL is available on <a href="https://store.steampowered.com/app/848350/" target="_blank" rel="noopener">Steam</a>. You need it to play.</span>
+    <span>Source: <a href="https://github.com/nelsonjchen/rocknreroll" target="_blank" rel="noopener">Rock and Reroll</a> · <a href="https://github.com/nelsonjchen/cleanroll" target="_blank" rel="noopener">Cleanroll</a></span>
+    <span>☆彡 thanks for rolling by ☆彡</span>
+  </footer>
+</div>
+
+<dialog class="big" aria-label="Screenshot">
+  <img alt=""><p></p>
+  <button class="prev" type="button" aria-label="Previous picture">‹</button>
+  <button class="next" type="button" aria-label="Next picture">›</button>
+  <button class="x" type="button" aria-label="Close">×</button>
+</dialog>
+<script>
+{
+  // The Copy buttons beside the Steam lines.
+  const timers = new WeakMap();
+  let last = '';
+  const report = (button, state, words) => {
+    const tip = button.nextElementSibling;
+    clearTimeout(timers.get(button));
+    delete button.dataset.copied; delete button.dataset.failed; tip.textContent = '';
+    if (words === last) words += '\u00A0'; // the same words twice in a row are not read aloud
+    last = words;
+    button.dataset[state] = '';
+    requestAnimationFrame(() => (tip.textContent = words));
+    timers.set(button, setTimeout(() => { delete button.dataset.copied; delete button.dataset.failed; tip.textContent = ''; }, 2000));
+  };
+  const copy = async (button, line) => {
+    try { await navigator.clipboard.writeText(line.textContent); report(button, 'copied', 'Copied!'); }
+    catch { getSelection().selectAllChildren(line); report(button, 'failed', "Not copied, but selected"); }
+  };
+  if ('CommandEvent' in window) document.addEventListener('command', e => { if (e.command === '--copy') copy(e.source, e.target); }, true);
+  else document.addEventListener('click', e => {
+    const button = e.target.closest('button[command="--copy"]');
+    if (button) copy(button, document.getElementById(button.getAttribute('commandfor')));
+  });
+}
+{
+  const box = document.querySelector('dialog.big'), big = box.querySelector('img'), text = box.querySelector('p');
+  const all = [...document.querySelectorAll('.shot img, figure.us img, .shots img')];
+  let at = 0;
+  const show = n => {
+    at = (n + all.length) % all.length;
+    const pic = all[at];
+    big.src = pic.src; big.alt = pic.alt;
+    text.textContent = pic.closest('figure').querySelector('figcaption')?.textContent ?? '';
+  };
+  const open = n => { show(n); if (!box.open) box.showModal(); };
+  all.forEach((pic, n) => {
+    pic.classList.add('zoomable'); pic.tabIndex = 0; pic.setAttribute('role', 'button');
+    pic.setAttribute('aria-label', 'See it big: ' + pic.alt);
+    pic.addEventListener('click', () => open(n));
+    pic.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(n); } });
+  });
+  box.querySelector('.prev').addEventListener('click', e => { e.stopPropagation(); show(at - 1); });
+  box.querySelector('.next').addEventListener('click', e => { e.stopPropagation(); show(at + 1); });
+  box.addEventListener('click', () => box.close());
+  box.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') show(at - 1); else if (e.key === 'ArrowRight') show(at + 1);
+  });
+}
+</script>
+</body></html>
